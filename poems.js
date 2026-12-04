@@ -1,144 +1,100 @@
-/* =========================================================
-   poems.js — the only file you need to edit to add poems.
-
-   HOW TO ADD A POEM
-   1. Copy one whole { ... }, block below and paste it at the TOP of
-      the POEMS list (newest first).
-   2. Give it a unique `slug`: lowercase letters, numbers, hyphens only.
-      Its link will be  https://pakrofi8126-gif.github.io/my-poems/#your-slug
-   3. Write the poem in `body` using Markdown:
-        - one line per line of the poem
-        - a blank line between stanzas
-        - *italics*, **bold**
-        - leading spaces indent a line
-   4. Optional fields: date, epigraph, notes, audio (see samples).
-
-   TIPS
-   - Do not use a backtick ( ` ) or the characters ${ inside a poem.
-   - notes[].line must match the poem's text exactly (one line, or part
-     of one line). notes[].type is "underline" (default) or "highlight".
-   - audio: path to a file in your repo, e.g. "audio/my-poem.mp3".
-   ========================================================= */
-
-const SITE = {
-  title: "Poems",
-  author: "Your Name",
-  tagline: "Small things, written down."
+/* ==========================================================================
+   1. SITE & COMMENT SETTINGS (Edit these to customize your site)
+   ========================================================================== */
+const SITE_CONFIG = {
+  title: "Verse & Stillness",
+  subtitle: "Quiet Words for Loud Days",
+  tagline: "Collected poems.\nSpoken readings.\nShared in stillness."
 };
 
+/*
+  To enable live Reader Comments (powered by GitHub Discussions):
+  1. In your GitHub repo: Settings -> Features -> enable "Discussions".
+  2. Install the giscus app: https://github.com/apps/giscus
+  3. Visit https://giscus.app/, enter "pakrofi8126-gif/YOUR-REPO-NAME",
+     and paste your repo, repoId, category, and categoryId below.
+*/
+const GISCUS_CONFIG = {
+  repo: "pakrofi8126-gif/YOUR-REPO-NAME",
+  repoId: "",        // Paste your data-repo-id here
+  category: "General",
+  categoryId: ""     // Paste your data-category-id here
+};
+
+/* ==========================================================================
+   2. YOUR POEMS (Copy any { ... } block below to add a new poem)
+   - "slug" becomes the shareable link: https://yoursite/#your-slug
+   - "audio": put an MP3 path like "audio/rain.mp3", or leave "" to use
+     the built-in Read Aloud voice automatically.
+   - "notes": optional Rough Notation highlights + margin notes on tap/hover.
+   ========================================================================== */
 const POEMS = [
   {
-    slug: "instructions-for-planting",
-    title: "Instructions for Planting",
-    date: "2026-11-02",
-    notes: [
-      {
-        line: "by being wrong twice.",
-        note: "A garden lesson from my first failed attempt. The second failure taught me more.",
-        type: "highlight"
+    slug: "after-the-first-rain",
+    title: "After the First Rain",
+    category: "Nature",
+    date: "December 2026",
+    readTime: "2 min read",
+    epigraph: "For mornings when the air remembers how to breathe.",
+    audio: "", // Example when you upload an MP3: "audio/after-the-first-rain.mp3"
+    body: `The red earth drinks before the sun arrives,
+and every leaf holds up a small glass sky.
+
+Across the courtyard, [[quietness returns]]
+like someone setting down a heavy load.
+
+We waited months for one forgiving cloud—
+now even stone is learning how to shine.`,
+    notes: {
+      "quietness returns": {
+        type: "underline",
+        color: "#b9d4a7",
+        text: "Written just after dawn following the first storm of the season."
       }
-    ],
-    body: `Dig it shallow.
-Most things that want to live
-want to be near the light.
-
-Press the soil down with your thumb
-the way you'd close a hand
-over a secret.
-
-Water it more than you think,
-then less than that.
-Learn the difference
-by being wrong twice.
-
-*Do not stand over it.*
-Growing is not a thing
-that happens while you watch.`
+    }
   },
-
   {
-    slug: "what-the-river-keeps",
-    title: "What the River Keeps",
-    date: "2026-10-14",
-    epigraph: `*everything flows*
-— attributed to Heraclitus`,
-    audio: "audio/what-the-river-keeps.mp3", // sample path: add a real file to try the player
-    notes: [
-      {
-        line: "a sheet of listening",
-        note: "This image arrived first. The rest of the poem grew around it.",
-        type: "underline"
-      },
-      {
-        line: "was the most honest answer I'd had.",
-        note: "The line I rewrote the most. Earlier drafts tried to explain too much.",
-        type: "highlight"
+    slug: "letters-i-kept-in-pencil",
+    title: "Letters I Kept in Pencil",
+    category: "Reflections",
+    date: "November 2026",
+    readTime: "2 min read",
+    epigraph: "Some things are written softly on purpose.",
+    audio: "",
+    body: `I wrote your name in graphite on the margin,
+not to erase it, only so the page
+could carry [[half a memory]] without tearing.
+
+Time has a gentler hand than ink—
+it blurs the edges of the sharpest night
+until the story feels safe to reread.`,
+    notes: {
+      "half a memory": {
+        type: "highlight",
+        color: "rgba(185, 212, 167, 0.25)",
+        text: "A reminder that unfinished thoughts still deserve a place on the page."
       }
-    ],
-    body: `The river does not keep the boats.
-It keeps the sound they made
-going over, a long low syllable
-the banks still hold.
-
-It does not keep the names
-we dropped from the footbridge
-with a coin, or a stone,
-or a thing we meant to forget.
-
-    It keeps the weight.
-    Every pebble knows exactly
-    how far it was carried.
-
-By evening the water goes the colour
-of old pewter, then of nothing —
-a sheet of listening
-laid across the valley.
-
-I came here to be told something.
-I stayed because it never spoke,
-and the not-speaking
-was the most honest answer I'd had.
-
-Walking back, I carry a little river
-in the cuffs of my trousers,
-in the quiet of my hands:
-proof that I was held, and let go.`
+    }
   },
-
   {
-    slug: "small-hours",
-    title: "Small Hours",
-    date: "2026-09-21",
-    epigraph: `*the night keeps its own accounts*`,
-    notes: [
-      {
-        line: "let the cold teach me my weight.",
-        note: "Written after a night I couldn't sleep, the week I moved house.",
-        type: "underline"
-      },
-      {
-        line: "a sentence I should have said",
-        note: "I still don't know what the sentence was. That's the point of the line.",
-        type: "highlight"
+    slug: "lanterns-by-the-harbor",
+    title: "Lanterns by the Harbor",
+    category: "Love",
+    date: "October 2026",
+    readTime: "1 min read",
+    epigraph: "",
+    audio: "",
+    body: `You taught me how a small light keeps its nerve
+even when the tide pulls out to dark.
+
+No grand speech, no promise carved in bronze—
+just [[two warm shadows]] walking home on time.`,
+    notes: {
+      "two warm shadows": {
+        type: "box",
+        color: "#b9d4a7",
+        text: "Inspired by an evening walk near the water."
       }
-    ],
-    body: `The kettle ticks as it cools,
-a small clock in a dark kitchen.
-I have been awake long enough
-to hear the house exhale.
-
-Somewhere a fridge shudders and settles.
-Somewhere a pipe remembers water.
-I stand barefoot on the tiles
-and let the cold teach me my weight.
-
-    What was I carrying all day?
-    Names, errands, a sentence I should have said
-        and didn't.
-
-By morning it will all be lighter,
-or I will have learned to carry it.
-For now the window is a dark mirror
-and I am a person holding a cup.`
+    }
   }
 ];
